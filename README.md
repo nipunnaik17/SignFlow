@@ -1,4 +1,3 @@
-```markdown
 <div align="center">
 
 # FlowSign
@@ -12,7 +11,7 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Tests](https://img.shields.io/badge/Tests-17%20Automated-2EA44F?style=for-the-badge&logo=jest&logoColor=white)](./server/tests/workflow.test.js)
 
-[Features](#2-features-and-functionality) • [Tech Stack](#3-technologies-used) • [Architecture](#4-application-architecture) • [Setup](#5-setup-and-installation-instructions) • [Run](#6-instructions-to-run-the-application) • [Screenshots](#7-screenshots-or-demonstration) • [Code0 Experience](#8-ai-development-experience--code0)
+[Features](#2-features-and-functionality) • [Tech Stack](#3-technologies-used) • [Architecture](#4-application-architecture) • [Setup](#5-setup-and-installation-instructions) • [Run](#6-instructions-to-run-the-application) • [Screenshots](#7-screenshots-or-demonstration) • [CodeZero Experience](#8-ai-development-experience--codezero)
 
 </div>
 
@@ -22,8 +21,8 @@
 
 **FlowSign** is a full-stack smart document approval system built to replace scattered email and WhatsApp sign-offs. It provides a single centralized workflow where employees upload PDF documents, save drafts, and submit them to designated managers, who can approve or reject them with comments while maintaining a complete audit trail of every action.
 
-* **GitHub Repository:** [github.com/nipunnaik17/flowsign](https://github.com/nipunnaik17/flowsign)
-* **Live Demo / Video:** *(Add your demo video or deployed URL here)*
+- **GitHub Repository:** [github.com/nipunnaik17/flowsign](https://github.com/nipunnaik17/flowsign)
+- **Live Demo / Video:** *Add your demo video or deployed URL here.*
 
 ---
 
@@ -45,20 +44,23 @@
 
 ## 3. Technologies Used
 
-* **Frontend:** React 18, Vite, React Router, Axios, custom CSS
-* **Backend:** Node.js (18+), Express.js
-* **Database:** MongoDB, Mongoose
-* **Authentication & Uploads:** JSON Web Tokens (JWT), bcryptjs, Multer
-* **Testing:** Jest, Supertest, In-Memory MongoDB
+- **Frontend:** React 18, Vite, React Router, Axios, custom CSS
+- **Backend:** Node.js (18+), Express.js
+- **Database:** MongoDB, Mongoose
+- **Authentication & Uploads:** JSON Web Tokens (JWT), bcryptjs, Multer
+- **Testing:** Jest, Supertest, In-Memory MongoDB
 
 ---
 
 ## 4. Application Architecture
 
-FlowSign follows a decoupled **Client–Server MVC Architecture**. See [`docs/architecture.md`](docs/architecture.md) for full details.
+FlowSign follows a decoupled **Client–Server MVC Architecture**.
+
+See [`docs/architecture.md`](docs/architecture.md) for full details.
 
 ```text
 FlowSign/
+│
 ├── client/                      # React 18 + Vite Frontend
 │   └── src/
 │       ├── components/          # Navbar, ProtectedRoute, StatusBadge
@@ -66,6 +68,7 @@ FlowSign/
 │       ├── pages/               # Login, Register, Dashboard, DocumentForm, DocumentDetail
 │       ├── services/            # api.js (Axios instance)
 │       └── styles.css           # Layered 3D UI styling
+│
 ├── server/                      # Express + MongoDB Backend
 │   ├── config/                  # db.js (MongoDB connection)
 │   ├── controllers/             # authController.js, documentController.js
@@ -75,13 +78,15 @@ FlowSign/
 │   ├── tests/                   # workflow.test.js (17 automated tests)
 │   ├── uploads/                 # Stored PDF uploads
 │   └── utils/                   # AppError.js, asyncHandler.js
+│
 └── docs/                        # architecture.md, testing.md, screenshots
-
 ```
 
+### API Endpoints
+
 | Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `POST` | `/api/auth/register`, `/api/auth/login` | Register & authenticate users |
+| :--- | :--- | :--- |
+| `POST` | `/api/auth/register`, `/api/auth/login` | Register and authenticate users |
 | `GET` | `/api/users/managers` | List available manager approvers |
 | `GET` / `POST` | `/api/documents` | List (search/filter) or create documents |
 | `GET` | `/api/documents/stats` | Retrieve status counts for dashboard |
@@ -96,35 +101,39 @@ FlowSign/
 
 ### Prerequisites
 
-* **Node.js 18+** ([nodejs.org](https://nodejs.org/))
-* **MongoDB Community Server** running locally, or a free **MongoDB Atlas** cluster URI
+- **Node.js 18+** ([Download Node.js](https://nodejs.org/))
+- **MongoDB Community Server** running locally, or a free **MongoDB Atlas** cluster URI.
 
 ### Installation
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/nipunnaik17/flowsign.git](https://github.com/nipunnaik17/flowsign.git)
+git clone https://github.com/nipunnaik17/flowsign.git
+
 cd flowsign
 
 # 2. Install backend dependencies
 cd server
 npm install
-cp .env.example .env      # Update MONGO_URI and JWT_SECRET as needed
+
+# Configure environment variables
+cp .env.example .env
+
+# Update MONGO_URI and JWT_SECRET in the .env file.
 
 # 3. Install frontend dependencies
 cd ../client
 npm install
-
 ```
 
 ---
 
 ## 6. Instructions to Run the Application
 
-Open two terminals inside the `flowsign` root folder:
+Open two terminals inside the `flowsign` root folder.
 
 | Service | Terminal Command | Local URL |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | **Backend API** | `cd server && npm run dev` | `http://localhost:5000` |
 | **Frontend App** | `cd client && npm run dev` | `http://localhost:5173` |
 | **Automated Tests** | `cd server && npm test` | Runs 17 Jest + Supertest workflow tests |
@@ -135,7 +144,7 @@ Open two terminals inside the `flowsign` root folder:
 
 1. Register a **manager** account (e.g., Priya) and log out.
 2. Register an **employee** account (e.g., Rahul).
-3. As Rahul, open **New document**, add a title, pick Priya as approver, attach a PDF under 5 MB, and click **Submit for approval**.
+3. As Rahul, open **New Document**, add a title, select Priya as the approver, attach a PDF under 5 MB, and click **Submit for Approval**.
 4. Log in as Priya to view the pending document on the dashboard, then approve it or reject it with a comment.
 5. Log back in as Rahul to see the updated status and activity history.
 
@@ -143,42 +152,60 @@ Open two terminals inside the `flowsign` root folder:
 
 ## 7. Screenshots or Demonstration
 
+### Application Screenshots
+
 | Login Page | New Document Form (Employee) |
 | :---: | :---: |
-| ![Login](docs/Screenshot%202026-12-18%20214510.png) | ![New Document](docs/Screenshot%202026-12-18%20214717.png) |
+| ![Login Page](docs/Screenshot%202026-12-18%20214510.png) | ![New Document Form](docs/Screenshot%202026-12-18%20214717.png) |
 
 | Manager Dashboard | Document Review Panel (Manager) |
 | :---: | :---: |
-| ![Dashboard](docs/Screenshot%202026-12-18%20215149.png) | ![Review Panel](docs/Screenshot%202026-12-18%20215203.png) |
+| ![Manager Dashboard](docs/Screenshot%202026-12-18%20215149.png) | ![Document Review Panel](docs/Screenshot%202026-12-18%20215203.png) |
 
-| Approved Document & Activity Log |
-| :---: |
-| ![Approved History](docs/Screenshot%202026-12-18%20215210.png) |
+### Approved Document & Activity Log
 
-## 8. AI Development Experience – Code0
+<div align="center">
 
-During development, I used the **CodeZero (Code0)** VS Code extension connected via OpenRouter in **Planned (read-only / read-write)** mode. Using a plan-first workflow kept every suggestion scoped and transparent: Code0 analyzed the repository structure, traced authorization logic, and proposed minimal feature plans before any files were edited, allowing me to verify every detail directly against the codebase and tests.
+![Approved Document and Activity Log](docs/Screenshot%202026-12-18%20215210.png)
+
+</div>
 
 ---
 
-## 9. Specific Tasks Using Code0 During Development
+## 8. AI Development Experience – CodeZero
 
-| # | Task | Prompt Used | How Code0 Helped | What I Verified Myself | Outcome |
-| --- | --- | --- | --- | --- | --- |
-| **1** | **Architecture & Feature Planning (`audit-log` endpoint)** | `Plan how to add a GET /api/documents/:id/audit-log endpoint that returns the approval history for a document with proper auth checks.` | Produced a read/write plan reusing `ApprovalHistory`, `protect` middleware, and `loadAccessible` auth check by adding `router.get('/:id/audit-log', c.auditLog)` in `server/routes/documents.js` and an `auditLog` controller method. | Checked the plan against `getHistory` and confirmed no schema changes were needed; noted manual verification (`200` permitted, `403`/`404` unauthorized). | Clear, minimal implementation plan aligned with existing routes and models. |
-| **2** | **Controller Logic Explanation (`decide()`)** | `Explain how decide() in server/controllers/documentController.js enforces permissions and why it checks owner, approver, and status separately.` | Ran a read-only analysis locating `decide()` and its helpers (`auth` middleware, document lookup, status constants) to explain the check order and why owner, approver, and status are guarded separately. | Confirmed read-only scope (no repository files modified) and traced each condition inside `documentController.js`. | Solid understanding of permission enforcement for walkthroughs and debugging. |
-| **3** | **Security & Upload Middleware Review** | `Review server/middleware/auth.js and server/middleware/upload.js for any security gaps or edge cases, especially around JWT verification and PDF uploads.` | *(Add brief note from your CodeZero output)* | *(e.g., Inspected `auth.js` and `upload.js`)* | *(e.g., Confirmed JWT and 5 MB PDF rules)* |
-| **4** | **Test Coverage Audit** | `Review server/tests/workflow.test.js and list any edge cases in the document approval workflow that are not currently tested.` | *(Add brief note from your CodeZero output)* | *(e.g., Ran `npm test` and reviewed output)* | *(e.g., Verified workflow checklist coverage)* |
-| **5** | **Frontend Validation Check** | `Check client/src/pages/DocumentForm.jsx and client/src/pages/DocumentDetail.jsx to verify whether frontend validation matches the backend rules.` | *(Add brief note from your CodeZero output)* | *(e.g., Tested form rules in browser)* | *(e.g., Confirmed matching client/server rules)* |
+During development, I used the **CodeZero (Code0)** VS Code extension connected via OpenRouter in **Planned (read-only / read-write)** mode.
+
+Using a plan-first workflow kept every suggestion scoped and transparent. CodeZero analyzed the repository structure, traced authorization logic, and proposed minimal feature plans before any files were edited.
+
+This approach allowed me to verify suggestions directly against the codebase and automated tests while maintaining control over implementation decisions.
+
+---
+
+## 9. Specific Tasks Using CodeZero During Development
+
+| # | Task | Prompt Used | How CodeZero Helped | What I Verified Myself | Outcome |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | **Architecture & Feature Planning (`audit-log` endpoint)** | `Plan how to add a GET /api/documents/:id/audit-log endpoint that returns the approval history for a document with proper auth checks.` | Produced a read/write plan reusing `ApprovalHistory`, `protect` middleware, and `loadAccessible` auth check by adding `router.get('/:id/audit-log', c.auditLog)` in `server/routes/documents.js` and an `auditLog` controller method. | Checked the plan against `getHistory` and confirmed no schema changes were needed; identified manual verification requirements (`200` permitted, `403`/`404` unauthorized). | Clear, minimal implementation plan aligned with existing routes and models. |
+| **2** | **Controller Logic Explanation (`decide()`)** | `Explain how decide() in server/controllers/documentController.js enforces permissions and why it checks owner, approver, and status separately.` | Performed read-only analysis locating `decide()` and its helpers to explain the authorization check order. | Confirmed read-only scope and traced each condition inside `documentController.js`. | Improved understanding of permission enforcement for walkthroughs and debugging. |
+| **3** | **Security & Upload Middleware Review** | `Review server/middleware/auth.js and server/middleware/upload.js for any security gaps or edge cases, especially around JWT verification and PDF uploads.` | *Add a brief summary of the actual CodeZero output.* | *Mention the security checks you manually inspected.* | *Add the verified findings.* |
+| **4** | **Test Coverage Audit** | `Review server/tests/workflow.test.js and list any edge cases in the document approval workflow that are not currently tested.` | *Add a brief summary of the actual CodeZero output.* | *Mention the tests you ran and reviewed.* | *Add the verified findings.* |
+| **5** | **Frontend Validation Check** | `Check client/src/pages/DocumentForm.jsx and client/src/pages/DocumentDetail.jsx to verify whether frontend validation matches the backend rules.` | *Add a brief summary of the actual CodeZero output.* | *Mention the form validation rules you manually tested.* | *Add the verified findings.* |
 
 ---
 
 ## Known Limitations
 
-See [`docs/testing.md`](https://www.google.com/search?q=docs/testing.md) for full details. The primary limitation is that users can select their own role (`employee` or `manager`) during registration for assessment convenience.
+See [`docs/testing.md`](docs/testing.md) for full details.
 
-```
+The primary limitation is that users can select their own role (`employee` or `manager`) during registration for assessment convenience. In a production environment, role assignment should be controlled by an administrator to prevent privilege escalation.
 
-#   F l o w S i g n  
- #   F l o w S i g n  
- 
+---
+
+<div align="center">
+
+**Built with React, Node.js, Express & MongoDB**
+
+*FlowSign – Making document approvals simpler, faster, and more transparent.*
+
+</div>
