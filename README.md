@@ -21,7 +21,7 @@
 
 **FlowSign** is a full-stack smart document approval system built to replace scattered email and WhatsApp sign-offs. It provides a single centralized workflow where employees upload PDF documents, save drafts, and submit them to designated managers, who can approve or reject them with comments while maintaining a complete audit trail of every action.
 
-- **GitHub Repository:** [github.com/nipunnaik17/flowsign](https://github.com/nipunnaik17/flowsign)
+- **GitHub Repository:** [github.com/nipunnaik17/FlowSign](https://github.com/nipunnaik17/FlowSign)
 - **Live Demo / Video:** *Add your demo video or deployed URL here.*
 
 ---
@@ -79,7 +79,7 @@ FlowSign/
 │   ├── uploads/                 # Stored PDF uploads
 │   └── utils/                   # AppError.js, asyncHandler.js
 │
-└── docs/                        # architecture.md, testing.md, screenshots
+└── docs/                        # architecture.md, testing.md
 ```
 
 ### API Endpoints
@@ -108,9 +108,9 @@ FlowSign/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/nipunnaik17/flowsign.git
+git clone https://github.com/nipunnaik17/FlowSign.git
 
-cd flowsign
+cd FlowSign
 
 # 2. Install backend dependencies
 cd server
@@ -130,7 +130,7 @@ npm install
 
 ## 6. Instructions to Run the Application
 
-Open two terminals inside the `flowsign` root folder.
+Open two terminals inside the `FlowSign` root folder.
 
 | Service | Terminal Command | Local URL |
 | :--- | :--- | :--- |
@@ -156,17 +156,17 @@ Open two terminals inside the `flowsign` root folder.
 
 | Login Page | New Document Form (Employee) |
 | :---: | :---: |
-| ![Login Page](docs/Screenshot%202026-12-18%20214510.png) | ![New Document Form](docs/Screenshot%202026-12-18%20214717.png) |
+| ![Login Page](Screenshot%202026-12-18%20214510.png) | ![New Document Form](Screenshot%202026-12-18%20214717.png) |
 
 | Manager Dashboard | Document Review Panel (Manager) |
 | :---: | :---: |
-| ![Manager Dashboard](docs/Screenshot%202026-12-18%20215149.png) | ![Document Review Panel](docs/Screenshot%202026-12-18%20215203.png) |
+| ![Manager Dashboard](Screenshot%202026-12-18%20215149.png) | ![Document Review Panel](Screenshot%202026-12-18%20215203.png) |
 
 ### Approved Document & Activity Log
 
 <div align="center">
 
-![Approved Document and Activity Log](docs/Screenshot%202026-12-18%20215210.png)
+![Approved Document and Activity Log](Screenshot%202026-12-18%20215210.png)
 
 </div>
 
